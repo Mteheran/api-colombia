@@ -1,0 +1,91 @@
+name: Financial institution classification
+description: Propose or correct curated data (brand name, digital flag, operating status) for a bank, financing company or SEDPE.
+title: "[FI classification] <entity name>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping with **Open Payments Colombia**. Before filing, please read
+        [`data/financial-institutions/CONTRIBUTING.md`](../blob/main/data/financial-institutions/CONTRIBUTING.md)
+        and the decision rules in
+        [`SCHEMA-PROPOSAL.md`](../blob/main/data/financial-institutions/SCHEMA-PROPOSAL.md).
+
+        **Every value needs an official source** (Superintendencia Financiera, another government
+        source, or the institution's official website). The SFC snapshot under `data/sources/` is
+        generated and is never edited by hand.
+
+  - type: input
+    id: entity-key
+    attributes:
+      label: Entity key
+      description: "`entityTypeCode:entityCode` from `data/sources/sfc-entidades-vigiladas/scope.json`, e.g. `1:69`."
+      placeholder: "1:69"
+    validations:
+      required: true
+
+  - type: input
+    id: legal-name
+    attributes:
+      label: Legal name (as in the snapshot)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: entity-type
+    attributes:
+      label: Entity type
+      options:
+        - Bank (1)
+        - Financing company (4)
+        - SEDPE (128)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: fields
+    attributes:
+      label: Which fields does this issue cover?
+      options:
+        - label: brandName
+        - label: displayName
+        - label: isDigital
+        - label: operatingStatus
+        - label: Something the decision rules don't cover (explain below)
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed values
+      description: One line per field, `field: value`.
+      placeholder: |
+        brandName: Revolut
+        isDigital: true
+        operatingStatus: licensed-not-operating
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: One per line, `field — URL — accessed YYYY-MM-DD — publisher`.
+      placeholder: |
+        operatingStatus — https://www.superfinanciera.gov.co/... — accessed 2026-12-15 — Superintendencia Financiera de Colombia
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything a reviewer should know, such as ambiguity or conflicting sources.
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: Every proposed value is backed by an official source listed above.
+          required: true
+        - label: I agree that data I contribute is licensed under CC BY-SA 4.0, like the rest of `data/`.
+          required: true

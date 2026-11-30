@@ -1,0 +1,56 @@
+name: Build and test - data tools
+
+# Tests for tools/FinancialInstitutions.Ingest, plus consistency checks on the committed snapshot
+# (CommittedSnapshotTests). Runs for tool and data changes only; the API workflows ignore these paths.
+# Tests use fixture files and never call datos.gov.co.
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'tools/**'
+      - 'data/**'
+      - 'NOTICE'
+      - '.github/workflows/tools-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  test:
+    name: Build and test ingestion tool
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tools
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore FinancialInstitutions.Ingest.slnx
+
+      - name: Build
+        run: dotnet build FinancialInstitutions.Ingest.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test FinancialInstitutions.Ingest.slnx --configuration Release --no-build --logger trx --results-directory ../TestResults-tools
+
+      - name: Publish test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tools-test-results
+          path: TestResults-tools

@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning].
 ### Added
 
 - `api/api.http` with every public endpoint and working example values, plus `http-client.env.json` environments (local, local-http, production) for running it from Visual Studio. The file is generated from the OpenAPI document and `HttpFileTests` keeps it in sync.
+- **Open Payments Colombia, Month 1: financial institutions data pipeline** (supported by an Interledger Foundation Local Impact Mini-Grant). No API endpoints change yet.
+    - `tools/FinancialInstitutions.Ingest`: a .NET 10 console tool that downloads the Superintendencia Financiera register of supervised entities (datos.gov.co `sr9n-792w`, CC BY-SA 4.0). It normalizes the register into English-named fields and detects added, removed and changed entities against the committed snapshot. A schema guard and an availability guard reject column changes and empty or truncated payloads without touching the last good snapshot, and each outcome has its own exit code. 124 tests (fixture-based, no network), including checks that the committed snapshot is consistent.
+    - First snapshot under `data/sources/sfc-entidades-vigiladas/` (`raw.csv`, `entities.json`, `scope.json`, `metadata.json`): 456 supervised entities, 58 in scope (31 banks, 18 financing companies, 9 SEDPEs).
+    - `.github/workflows/sfc-ingest.yml` refreshes the snapshot weekly and opens or updates a pull request when the data changes, or an issue when the schema changes or the source fails. `tools-ci.yml` tests the tool and checks the committed snapshot on PRs touching `tools/**` or `data/**`. Neither path triggers the API deploy.
+    - Licensing: a root `NOTICE` lists each source with its attribution, and the tool keeps the SFC dates in it current. `data/LICENSE` (CC BY-SA 4.0), `data/README.md` explaining the MIT (code) / CC BY-SA 4.0 (data) split, and a draft per-source review with open questions in `data/LICENSING.md`.
+    - Contributor onboarding: `data/financial-institutions/CONTRIBUTING.md`, a draft `SCHEMA-PROPOSAL.md` for the Month 2 curated classification layer, draft starter issues, and a *Financial institution classification* issue template.
 
 ## [1.7.2] - 2026-09-09
 

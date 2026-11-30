@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FinancialInstitutions.Ingest/FinancialInstitutions.Ingest.csproj" />
+  <Project Path="FinancialInstitutions.Ingest.Tests/FinancialInstitutions.Ingest.Tests.csproj" />
+</Solution>

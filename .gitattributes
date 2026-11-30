@@ -1,0 +1,6 @@
+# Ingested snapshots: keep the raw source file byte-for-byte (its SHA-256 is recorded in
+# metadata.json and checked by CommittedSnapshotTests), and keep generated JSON/markdown LF.
+data/sources/**/raw.csv -text
+data/**/*.json text eol=lf
+data/**/*.md text eol=lf
+NOTICE text eol=lf

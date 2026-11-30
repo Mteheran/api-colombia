@@ -62,6 +62,16 @@ The API also exposes a built-in **Model Context Protocol** server, so AI agents 
 
 See the full guide in [docs/mcp.md](/docs/mcp.md).
 
+## Open Payments Colombia
+
+API Colombia is adding a free, open, **unauthenticated financial institutions API** covering Colombia's licensed **banks, compañías de financiamiento and SEDPEs** (58 entities in the current register: 31 banks, 18 financing companies and 9 SEDPEs). The work is supported by an [Interledger Foundation](https://interledger.org/) Local Impact Mini-Grant, *Open Payments for api-colombia.com* (November 2026 – April 2027).
+
+* **Now:** a weekly, automated ingestion of the Superintendencia Financiera's open register of supervised entities ([datos.gov.co `sr9n-792w`](https://www.datos.gov.co/Hacienda-y-Cr-dito-P-blico/Entidades-vigiladas-por-la-Superfinanciera/sr9n-792w)), with change detection and reviewable pull requests. The snapshot lives in [`data/`](/data/README.md).
+* **Next:** a community-curated classification layer (brand names, digital banks, operating status), then the API endpoints.
+* **Licensing:** code stays MIT; data under `data/` is CC BY-SA 4.0, as required by the source. See [`NOTICE`](/NOTICE).
+
+Want to help? Start with the [financial institutions contributor guide](/data/financial-institutions/CONTRIBUTING.md).
+
 ## Versions
 
 [Changelog - Versions](/CHANGELOG.md)

@@ -1,0 +1,143 @@
+API Colombia
+Copyright (c) Miguel Teheran and API Colombia contributors
+
+SOFTWARE
+--------
+The source code in this repository is licensed under the MIT License (see LICENSE).
+
+DATA
+----
+Everything under data/ is licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC BY-SA 4.0; see data/LICENSE), because it is derived from sources
+published under CC BY-SA 4.0. See data/README.md for how the MIT / CC BY-SA split works and
+data/LICENSING.md for the per-source licensing review (draft, pending maintainer review).
+
+This file lists every external data source used by the repository, with the attribution its
+licence requires. A licence is stated only where it was checked against the publisher;
+otherwise it reads "to verify". Nothing in this file is legal advice.
+
+
+=====================================================================================
+SOURCE INDEX
+=====================================================================================
+
+  #  Source                                              Licence              Used in
+  -  --------------------------------------------------  -------------------  ------------------------------
+  1  SFC - Entidades vigiladas por la Superfinanciera    CC BY-SA 4.0         data/sources/sfc-entidades-vigiladas/
+  2  MEN - SNIES, Instituciones de Educación Superior    CC BY-SA 4.0         HigherEducationInstitution
+  3  SGC - Volcanes de Colombia (feed and viewer)        to verify            Volcano
+  4  Canales de televisión de Colombia (community list)  to verify            TelevisionChannel
+  5  DANE municipality list via marcovega/colombia-json  to verify            City (name diacritics fix)
+  6  Pueblos patrimonio (maintainer-compiled CSV)        to verify            HeritageCity
+  7  Patrimonio cultural inmaterial (maintainer CSV)     to verify            IntangibleHeritage
+  8  Other seed data (2023-2026 migrations)              to verify            Country, Department, City,
+                                                                              Region, President, ...
+
+
+=====================================================================================
+1. Entidades vigiladas por la Superfinanciera
+=====================================================================================
+
+Source:             Entidades vigiladas por la Superfinanciera (datos.gov.co id sr9n-792w)
+Publisher:          Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C.
+Dataset URL:        https://www.datos.gov.co/Hacienda-y-Cr-dito-P-blico/Entidades-vigiladas-por-la-Superfinanciera/sr9n-792w
+Publisher page:     https://www.superfinanciera.gov.co/publicaciones/13067/industrias-supervisadasentidades-vigiladas-por-la-superintendencia-financiera-de-colombia-13067/
+Licence:            Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+                    https://creativecommons.org/licenses/by-sa/4.0/legalcode
+                    (verified from the dataset metadata: licenseId CC_40_BY_SA)
+What we use:        All rows and all 10 columns (entity type and code, legal name, address,
+                    city, NIT, legal representative title and name, email, website).
+                    The financial institutions API (planned) uses the subset of banks
+                    (type 1), financing companies (type 4) and SEDPEs (type 128).
+Transformations:    raw.csv is kept byte-for-byte as served. entities.json and scope.json
+                    trim whitespace, replace "Pendiente" placeholders and blanks with null,
+                    type the entity type/code as integers, keep the NIT as text, rename the
+                    columns to English property names, and sort by entity type and code.
+                    scope.json keeps only types 1, 4 and 128. No values are corrected.
+Update frequency:   Weekly at the source; checked weekly by .github/workflows/sfc-ingest.yml
+<!-- BEGIN sfc-entidades-vigiladas dates (updated by tools/FinancialInstitutions.Ingest) -->
+Source last updated: 2026-11-27T13:00:04Z
+Last retrieved:      2026-11-30T02:52:41Z
+<!-- END sfc-entidades-vigiladas dates -->
+
+Attribution:        "Entidades vigiladas por la Superfinanciera", Superintendencia Financiera
+                    de Colombia, datos.gov.co, CC BY-SA 4.0. Modified by API Colombia.
+
+
+=====================================================================================
+2. SNIES - Instituciones de Educación Superior
+=====================================================================================
+
+Source:             MEN_INSTITUCIONES EDUCACIÓN SUPERIOR (datos.gov.co id n5yy-8nav)
+Publisher:          Ministerio de Educación Nacional (MinEducación), Bogotá D.C.
+Dataset URL:        https://www.datos.gov.co/d/n5yy-8nav
+Licence:            Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+                    (verified from the datos.gov.co catalog, 2026-11-29)
+What we use:        Institution code, name, legal nature, academic character, address,
+                    phone, high-quality accreditation flag, website and city.
+Transformations:    City ids matched to API Colombia's City table; two homonym city ids
+                    corrected (see scripts/HigherEducationInstitution_Data.sql).
+Source last updated: 2025-01-14 (datos.gov.co catalog, as of 2026-11-29)
+Last retrieved:     to verify (loaded for API 1.4.0, issue #189)
+
+
+=====================================================================================
+3. Servicio Geológico Colombiano - Volcanes
+=====================================================================================
+
+Source:             SGC volcano viewer and machine-readable feed
+Publisher:          Servicio Geológico Colombiano (SGC), Subdirección de Volcanología
+URLs:               https://www.sgc.gov.co/volcanes
+                    https://archive.sgc.gov.co/volcanos/volcanos.json
+Licence:            to verify (SGC terms of use not yet reviewed)
+What we use:        Names, descriptions, elevation, coordinates, volcano type, alert level,
+                    image URLs (images are linked, not copied) for 24 volcanoes.
+Transformations:    Text and elevation corrections documented in scripts/Volcano_Data.sql;
+                    elevations cross-checked against the Smithsonian Global Volcanism
+                    Program (used for verification only; no GVP data is redistributed).
+Source last updated: to verify
+Last retrieved:     to verify (loaded for API 1.7.0, issue #201)
+
+
+=====================================================================================
+4. Canales de televisión de Colombia
+=====================================================================================
+
+Source:             Canales de televisión de Colombia (community-curated list)
+Publisher:          to verify
+Licence:            to verify
+What we use:        Channel name, city, streaming URL, active flag.
+Transformations:    See the header of scripts/TelevisionChannel_Data.sql.
+Source last updated: to verify
+Last retrieved:     to verify
+
+
+=====================================================================================
+5. DANE municipality names (via marcovega/colombia-json)
+=====================================================================================
+
+Source:             Official DANE municipality list, as packaged in
+                    https://github.com/marcovega/colombia-json
+Publisher:          Departamento Administrativo Nacional de Estadística (DANE)
+Licence:            to verify (both DANE's terms and the repository's licence)
+What we use:        Used to validate and correct accent marks in City names only
+                    (scripts/FixCityNameDiacritics_Update.sql).
+Source last updated: to verify
+Last retrieved:     to verify
+
+
+=====================================================================================
+6-8. Other data in the API
+=====================================================================================
+
+HeritageCity ("Pueblos patrimonio") and IntangibleHeritage ("Patrimonio cultural e
+inmaterial") were generated from maintainer-compiled spreadsheets; their upstream sources
+(likely Ministerio de Cultura / Red Turística de Pueblos Patrimonio) are to verify.
+
+The remaining resources (Country, Department, City, Region, President, TouristAttraction,
+CategoryNaturalArea, NaturalArea, Map, InvasiveSpecie, NativeCommunity,
+IndigenousReservation, Airport, ConstitutionArticle, Radio, Holiday, TypicalDish,
+TraditionalFairAndFestival, PostalCode, UrbanCenter) were seeded by EF Core migrations
+without a recorded source. Their sources and licences are to verify; contributions that
+document them are welcome (see data/financial-institutions/CONTRIBUTING.md for the
+citation rules this project now follows).

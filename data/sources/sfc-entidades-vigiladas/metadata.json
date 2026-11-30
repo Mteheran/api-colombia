@@ -1,0 +1,121 @@
+{
+  "datasetId": "sr9n-792w",
+  "datasetName": "Entidades vigiladas por la Superfinanciera",
+  "publisher": "Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C.",
+  "sourceUrls": {
+    "page": "https://www.datos.gov.co/Hacienda-y-Cr-dito-P-blico/Entidades-vigiladas-por-la-Superfinanciera/sr9n-792w",
+    "metadata": "https://www.datos.gov.co/api/views/sr9n-792w.json",
+    "data": "https://www.datos.gov.co/resource/sr9n-792w.csv?$limit=50000&$order=:id",
+    "publisher": "https://www.superfinanciera.gov.co/publicaciones/13067/industrias-supervisadasentidades-vigiladas-por-la-superintendencia-financiera-de-colombia-13067/"
+  },
+  "license": {
+    "id": "CC_40_BY_SA",
+    "name": "Creative Commons Attribution | Share Alike 4.0 International",
+    "url": "http://creativecommons.org/licenses/by-sa/4.0/legalcode"
+  },
+  "sourceRowsUpdatedAt": "2026-11-27T13:00:04Z",
+  "retrievedAt": "2026-11-30T02:52:41Z",
+  "rawSha256": "2939c46ff5a1e32e8ae9cde147108a9dca094e315c5a5fe171acc13d09dde3b0",
+  "rowCounts": {
+    "total": 456,
+    "byEntityType": {
+      "1": 31,
+      "2": 7,
+      "4": 18,
+      "5": 27,
+      "6": 3,
+      "10": 2,
+      "11": 38,
+      "13": 25,
+      "14": 22,
+      "15": 2,
+      "20": 37,
+      "22": 11,
+      "23": 4,
+      "25": 4,
+      "27": 15,
+      "32": 4,
+      "81": 1,
+      "82": 1,
+      "83": 1,
+      "84": 4,
+      "85": 18,
+      "93": 33,
+      "108": 1,
+      "111": 27,
+      "118": 8,
+      "128": 9,
+      "129": 2,
+      "142": 14,
+      "262": 5,
+      "400": 1,
+      "401": 10,
+      "501": 3,
+      "502": 4,
+      "504": 1,
+      "507": 51,
+      "508": 1,
+      "509": 2,
+      "510": 7,
+      "600": 2
+    },
+    "inScope": 58,
+    "inScopeByEntityType": {
+      "1": 31,
+      "4": 18,
+      "128": 9
+    }
+  },
+  "columns": [
+    {
+      "sourceField": "tipo_entidad",
+      "sourceType": "number",
+      "property": "entityTypeCode"
+    },
+    {
+      "sourceField": "cod_entidad",
+      "sourceType": "number",
+      "property": "entityCode"
+    },
+    {
+      "sourceField": "razon_social",
+      "sourceType": "text",
+      "property": "legalName"
+    },
+    {
+      "sourceField": "direccion",
+      "sourceType": "text",
+      "property": "address"
+    },
+    {
+      "sourceField": "ciudad",
+      "sourceType": "text",
+      "property": "cityName"
+    },
+    {
+      "sourceField": "numeroidentificacion",
+      "sourceType": "number",
+      "property": "taxId"
+    },
+    {
+      "sourceField": "nombrepublicocargo",
+      "sourceType": "text",
+      "property": "legalRepresentativeTitle"
+    },
+    {
+      "sourceField": "representante_legal",
+      "sourceType": "text",
+      "property": "legalRepresentative"
+    },
+    {
+      "sourceField": "emailprincipal",
+      "sourceType": "text",
+      "property": "email"
+    },
+    {
+      "sourceField": "uripaginaweb",
+      "sourceType": "text",
+      "property": "website"
+    }
+  ]
+}

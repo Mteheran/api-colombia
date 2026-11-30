@@ -1,0 +1,112 @@
+name: Ingest - SFC supervised entities
+
+# Weekly refresh of the Superintendencia Financiera "Entidades vigiladas" snapshot
+# (datos.gov.co sr9n-792w) under data/sources/sfc-entidades-vigiladas/.
+#
+#   exit 0  no change        -> nothing to do
+#   exit 10 data changed     -> open or update the refresh PR (never pushes to main)
+#   exit 20 schema change    -> open (or comment on) an issue; nothing written
+#   exit 30 source failure   -> open (or comment on) an issue; last snapshot kept
+#   exit 1  unexpected error -> fail the run
+#
+# This workflow only writes under data/ and NOTICE, so merging its PR never triggers the
+# Azure deploy (main_apicolombia.yml, paths: api/**) or the API PR build (api/**, api.Tests/**).
+#
+# Repository settings this relies on:
+#   - Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+#   - Optional secret SFC_INGEST_TOKEN (fine-grained PAT or GitHub App token with contents,
+#     pull-requests and issues write). PRs opened with the default GITHUB_TOKEN do not trigger
+#     other workflows, so tools-ci.yml only runs on the refresh PR when this secret is set.
+#   - Optional secret SOCRATA_APP_TOKEN (raises datos.gov.co rate limits).
+
+on:
+  schedule:
+    # Mondays 12:00 UTC (07:00 Bogotá). The source is typically republished on Fridays.
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: sfc-ingest
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  REFRESH_BRANCH: data/sfc-entidades-vigiladas-refresh
+
+jobs:
+  ingest:
+    name: Fetch, check and diff
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build ingestion tool
+        run: dotnet build tools/FinancialInstitutions.Ingest/FinancialInstitutions.Ingest.csproj --configuration Release
+
+      - name: Run ingestion
+        id: ingest
+        env:
+          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
+        run: |
+          set +e
+          dotnet run --project tools/FinancialInstitutions.Ingest --configuration Release --no-build -- \
+            --repo-root "$GITHUB_WORKSPACE" --summary "$RUNNER_TEMP/sfc-summary.md"
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          case "$code" in
+            0|10|20|30) exit 0 ;;
+            *) echo "::error::Ingestion tool failed unexpectedly (exit $code)"; exit "$code" ;;
+          esac
+
+      - name: Open or update the refresh PR
+        if: steps.ingest.outputs.exit_code == '10'
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          token: ${{ secrets.SFC_INGEST_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: ${{ env.REFRESH_BRANCH }}
+          base: main
+          delete-branch: true
+          add-paths: |
+            data/sources/sfc-entidades-vigiladas/**
+            NOTICE
+          commit-message: 'data(sfc): refresh Superintendencia Financiera supervised entities'
+          title: 'data(sfc): refresh Superintendencia Financiera supervised entities'
+          body-path: ${{ runner.temp }}/sfc-summary.md
+
+      - name: Open or update an issue
+        if: steps.ingest.outputs.exit_code == '20' || steps.ingest.outputs.exit_code == '30'
+        env:
+          GH_TOKEN: ${{ secrets.SFC_INGEST_TOKEN || secrets.GITHUB_TOKEN }}
+          CODE: ${{ steps.ingest.outputs.exit_code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$CODE" = "20" ]; then
+            title="SFC ingestion: source schema changed"
+          else
+            title="SFC ingestion: source unavailable or payload rejected"
+          fi
+          body="$RUNNER_TEMP/sfc-issue.md"
+          { cat "$RUNNER_TEMP/sfc-summary.md"; echo; echo "Workflow run: $RUN_URL"; } > "$body"
+
+          existing=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$body"
+            echo "Commented on existing issue #$existing"
+          else
+            gh issue create --title "$title" --body-file "$body"
+          fi

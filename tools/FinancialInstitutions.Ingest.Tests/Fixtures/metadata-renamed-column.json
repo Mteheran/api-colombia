@@ -1,0 +1,94 @@
+{
+  "id": "sr9n-792w",
+  "name": "Entidades  vigiladas por la Superfinanciera",
+  "attribution": "Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C.",
+  "attributionLink": "https://www.superfinanciera.gov.co/publicaciones/13067/industrias-supervisadasentidades-vigiladas-por-la-superintendencia-financiera-de-colombia-13067/",
+  "license": {
+    "name": "Creative Commons Attribution | Share Alike 4.0 International",
+    "logoUrl": "images/licenses/cc30bysa.png",
+    "termsLink": "http://creativecommons.org/licenses/by-sa/4.0/legalcode"
+  },
+  "licenseId": "CC_40_BY_SA",
+  "rowsUpdatedAt": 1795784404,
+  "category": "Hacienda y Crédito Público",
+  "provenance": "official",
+  "columns": [
+    {
+      "id": 1,
+      "name": ":id",
+      "fieldName": ":id",
+      "dataTypeName": "meta_data",
+      "position": 0
+    },
+    {
+      "id": 355892957,
+      "name": "TIPO_ENTIDAD",
+      "fieldName": "tipo_entidad",
+      "dataTypeName": "number",
+      "position": 1
+    },
+    {
+      "id": 355892958,
+      "name": "COD_ENTIDAD",
+      "fieldName": "cod_entidad",
+      "dataTypeName": "number",
+      "position": 2
+    },
+    {
+      "id": 355884118,
+      "name": "RAZON_SOCIAL",
+      "fieldName": "razon_social",
+      "dataTypeName": "text",
+      "position": 3
+    },
+    {
+      "id": 355884119,
+      "name": "DIRECCION",
+      "fieldName": "direccion",
+      "dataTypeName": "text",
+      "position": 4
+    },
+    {
+      "id": 355884120,
+      "name": "MUNICIPIO",
+      "fieldName": "municipio",
+      "dataTypeName": "text",
+      "position": 5
+    },
+    {
+      "id": 355892959,
+      "name": "NUMEROIDENTIFICACION",
+      "fieldName": "numeroidentificacion",
+      "dataTypeName": "number",
+      "position": 6
+    },
+    {
+      "id": 355884122,
+      "name": "NOMBREPUBLICOCARGO",
+      "fieldName": "nombrepublicocargo",
+      "dataTypeName": "text",
+      "position": 7
+    },
+    {
+      "id": 355884123,
+      "name": "REPRESENTANTE_LEGAL",
+      "fieldName": "representante_legal",
+      "dataTypeName": "text",
+      "position": 8
+    },
+    {
+      "id": 355884124,
+      "name": "EMAILPRINCIPAL",
+      "fieldName": "emailprincipal",
+      "dataTypeName": "text",
+      "position": 9
+    },
+    {
+      "id": 355884125,
+      "name": "URIPAGINAWEB",
+      "fieldName": "uripaginaweb",
+      "dataTypeName": "text",
+      "position": 10
+    }
+  ]
+}

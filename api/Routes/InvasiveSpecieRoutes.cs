@@ -14,9 +14,30 @@ namespace api.Routes
         public static void RegisterInvasiveSpecieAPI(WebApplication app)
         {
             const string API_INVASIVE_SPECIE_ROUTE_COMPLETE = $"{Util.API_ROUTE}{Util.API_VERSION}{Util.INVASIVE_SPECIE_ROUTE}";
+            const string API_INVASIVE_SPECIES_ROUTE_COMPLETE = $"{Util.API_ROUTE}{Util.API_VERSION}{Util.INVASIVE_SPECIES_ROUTE}";
             const string API_INVASIVE_SPECIE_TAG = "InvasiveSpecie";
-            IEndpointRouteBuilder group = app.MapGroup(API_INVASIVE_SPECIE_ROUTE_COMPLETE).WithTags(API_INVASIVE_SPECIE_TAG).CacheOutput();
+            const string API_INVASIVE_SPECIES_TAG = "InvasiveSpecies";
 
+            // Deprecated route, kept for backwards compatibility.
+            RouteGroupBuilder deprecatedGroup = app.MapGroup(API_INVASIVE_SPECIE_ROUTE_COMPLETE).WithTags(API_INVASIVE_SPECIE_TAG);
+            deprecatedGroup.CacheOutput();
+            deprecatedGroup.AddEndpointFilter(async (context, next) =>
+            {
+                context.HttpContext.Response.Headers["Deprecation"] = "true";
+                context.HttpContext.Response.Headers["Link"] = $"</{API_INVASIVE_SPECIES_ROUTE_COMPLETE}>; rel=\"successor-version\"";
+                return await next(context);
+            });
+
+            // Canonical route with the correct spelling.
+            RouteGroupBuilder group = app.MapGroup(API_INVASIVE_SPECIES_ROUTE_COMPLETE).WithTags(API_INVASIVE_SPECIES_TAG);
+            group.CacheOutput();
+
+            MapRoutes(deprecatedGroup);
+            MapRoutes(group);
+        }
+
+        private static void MapRoutes(RouteGroupBuilder group)
+        {
             group.MapGet(string.Empty, (DBContext db,
                 [FromQuery, SwaggerParameter(Description = Swagger.sortedBy)] string? sortBy,
                 [FromQuery, SwaggerParameter(Description = Swagger.sortDirection)] string? sortDirection) =>

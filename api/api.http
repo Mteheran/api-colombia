@@ -272,6 +272,28 @@ Accept: application/json
 GET {{host}}/api/v1/InvasiveSpecie/pagedList?Page={{page}}&PageSize={{pageSize}}&SortBy=Id&SortDirection=asc
 Accept: application/json
 
+# ═════════════════════════════ InvasiveSpecies ═════════════════════════════
+
+### List of invasive species in Colombia
+GET {{host}}/api/v1/InvasiveSpecies
+Accept: application/json
+
+### Invasive specie information by Id
+GET {{host}}/api/v1/InvasiveSpecies/1
+Accept: application/json
+
+### Invasive specie information by name
+GET {{host}}/api/v1/InvasiveSpecies/name/Acacia
+Accept: application/json
+
+### Search  invasive species by keyword
+GET {{host}}/api/v1/InvasiveSpecies/search/Retamo
+Accept: application/json
+
+### List of  invasive species using pagination - api/v1/invasivespecie/pagedList?page=1&pagesize=10
+GET {{host}}/api/v1/InvasiveSpecies/pagedList?Page={{page}}&PageSize={{pageSize}}&SortBy=Id&SortDirection=asc
+Accept: application/json
+
 # ═════════════════════════════ Map ═════════════════════════════
 
 ### List of Maps related to Colombia

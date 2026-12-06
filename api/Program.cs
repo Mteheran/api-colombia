@@ -21,6 +21,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(static options =>
 {
     options.EnableAnnotations();
+    options.OperationFilter<DeprecatedInvasiveSpecieOperationFilter>();
     options.SwaggerDoc("v1", new OpenApiInfo()
     {
         Version = VersionInfo.CurrentVersion,

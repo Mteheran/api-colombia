@@ -56,8 +56,8 @@ Transformations:    raw.csv is kept byte-for-byte as served. entities.json and s
                     scope.json keeps only types 1, 4 and 128. No values are corrected.
 Update frequency:   Weekly at the source; checked weekly by .github/workflows/sfc-ingest.yml
 <!-- BEGIN sfc-entidades-vigiladas dates (updated by tools/FinancialInstitutions.Ingest) -->
-Source last updated: 2026-11-27T13:00:04Z
-Last retrieved:      2026-11-30T02:52:41Z
+Source last updated: 2026-12-07T13:00:05Z
+Last retrieved:      2026-12-08T01:32:03Z
 <!-- END sfc-entidades-vigiladas dates -->
 
 Attribution:        "Entidades vigiladas por la Superfinanciera", Superintendencia Financiera

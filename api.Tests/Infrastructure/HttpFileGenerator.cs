@@ -50,6 +50,7 @@ public static class HttpFileGenerator
         ["IndigenousReservation"] = new() { ["name"] = "Pared Y Parecito", ["keyword"] = "Resolución" },
         ["IntangibleHeritage"] = new() { ["name"] = "Músicas de marimba y cantos tradicionales del Pacífico sur de Colombia", ["keyword"] = "Wayuu" },
         ["InvasiveSpecie"] = new() { ["name"] = "Acacia", ["keyword"] = "Retamo" },
+        ["InvasiveSpecies"] = new() { ["name"] = "Acacia", ["keyword"] = "Retamo" },
         ["NativeCommunity"] = new() { ["name"] = "Achagua Piapoco", ["keyword"] = "Arhuaco" },
         ["NaturalArea"] = new() { ["name"] = "Tayrona", ["keyword"] = "Cueva" },
         ["PostalCode"] = new() { ["code"] = "687519", ["keyword"] = "Rural", ["cityId"] = "972" },

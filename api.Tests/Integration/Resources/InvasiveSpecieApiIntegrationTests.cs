@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Text.Json;
 using api.Models;
 using api.Utils;
 
@@ -108,5 +109,60 @@ public class InvasiveSpecieApiIntegrationTests(ApiColombiaFactory factory) : Int
         Assert.NotNull(result);
         Assert.Equal(3, result.Count);
         Assert.Equal("Third Specie", result[0].Name);  
+    }
+
+    [Fact]
+    public async Task GetInvasiveSpecies_NewRouteReturnsSamePayloadAsDeprecatedRoute()
+    {
+        var deprecatedResponse = await _client.GetAsync("/api/v1/InvasiveSpecie");
+        var response = await _client.GetAsync("/api/v1/InvasiveSpecies");
+
+        deprecatedResponse.EnsureSuccessStatusCode();
+        response.EnsureSuccessStatusCode();
+
+        var deprecatedJson = await deprecatedResponse.Content.ReadAsStringAsync();
+        var json = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(deprecatedJson, json);
+    }
+
+    [Fact]
+    public async Task GetInvasiveSpecies_DeprecatedRouteReturnsDeprecationHeaders()
+    {
+        var response = await _client.GetAsync("/api/v1/InvasiveSpecie");
+
+        response.EnsureSuccessStatusCode();
+
+        Assert.True(response.Headers.TryGetValues("Deprecation", out var deprecation));
+        Assert.Equal("true", Assert.Single(deprecation));
+        Assert.True(response.Headers.TryGetValues("Link", out var link));
+        Assert.Contains("/api/v1/InvasiveSpecies", Assert.Single(link));
+    }
+
+    [Fact]
+    public async Task GetInvasiveSpecies_NewRouteDoesNotReturnDeprecationHeaders()
+    {
+        var response = await _client.GetAsync("/api/v1/InvasiveSpecies");
+
+        response.EnsureSuccessStatusCode();
+
+        Assert.False(response.Headers.Contains("Deprecation"));
+    }
+
+    [Fact]
+    public async Task OpenApi_MarksTheOldRouteAsDeprecatedAndKeepsTheNewOne()
+    {
+        var response = await _client.GetAsync("/swagger/v1/swagger.json");
+
+        response.EnsureSuccessStatusCode();
+
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var paths = document.RootElement.GetProperty("paths");
+
+        var deprecatedOperation = paths.GetProperty("/api/v1/InvasiveSpecie").GetProperty("get");
+        var operation = paths.GetProperty("/api/v1/InvasiveSpecies").GetProperty("get");
+
+        Assert.True(deprecatedOperation.GetProperty("deprecated").GetBoolean());
+        Assert.False(operation.TryGetProperty("deprecated", out var isDeprecated) && isDeprecated.GetBoolean());
     }
 }

@@ -2267,7 +2267,8 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/api/v1/InvasiveSpecie/{id}": {
@@ -2299,7 +2300,8 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/api/v1/InvasiveSpecie/name/{name}": {
@@ -2333,7 +2335,8 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/api/v1/InvasiveSpecie/search/{keyword}": {
@@ -2367,13 +2370,212 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/api/v1/InvasiveSpecie/pagedList": {
       "get": {
         "tags": [
           "InvasiveSpecie"
+        ],
+        "summary": "List of  invasive species using pagination - api/v1/invasivespecie/pagedList?page=1\u0026pagesize=10",
+        "description": "This endpoint returns a list of  invasive species using pagination including page, pagesize, total records and data, example api/v1/invasivespecie/pagedList?page=1\u0026pagesize=10",
+        "parameters": [
+          {
+            "name": "SortBy",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "SortDirection",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvasiveSpeciePaginationResponseModel"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": true
+      }
+    },
+    "/api/v1/InvasiveSpecies": {
+      "get": {
+        "tags": [
+          "InvasiveSpecies"
+        ],
+        "summary": "List of invasive species in Colombia",
+        "description": "This endpoint returns the  invasive species in colombia including general info like commonNames, image, manage, etc...",
+        "parameters": [
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "It can be sorted by any of the fields that have numerical, string, or date values (for example: Id, name, description, etc.).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortDirection",
+            "in": "query",
+            "description": "Possible values: \u0027asc\u0027 or \u0027desc\u0027.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InvasiveSpecie"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/InvasiveSpecies/{id}": {
+      "get": {
+        "tags": [
+          "InvasiveSpecies"
+        ],
+        "summary": "Invasive specie information by Id",
+        "description": "This endpoint returns the information for the  invasive specie with the provided id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvasiveSpecie"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/InvasiveSpecies/name/{name}": {
+      "get": {
+        "tags": [
+          "InvasiveSpecies"
+        ],
+        "summary": "Invasive specie information by name",
+        "description": "This endpoint returns the information for the  invasive specie with the provided name",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InvasiveSpecie"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/InvasiveSpecies/search/{keyword}": {
+      "get": {
+        "tags": [
+          "InvasiveSpecies"
+        ],
+        "summary": "Search  invasive species by keyword ",
+        "description": "This endpoint returns a list of  invasive species any of the following fields(Name, CommonName, Manage) match the provided keyword ",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InvasiveSpecie"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/InvasiveSpecies/pagedList": {
+      "get": {
+        "tags": [
+          "InvasiveSpecies"
         ],
         "summary": "List of  invasive species using pagination - api/v1/invasivespecie/pagedList?page=1\u0026pagesize=10",
         "description": "This endpoint returns a list of  invasive species using pagination including page, pagesize, total records and data, example api/v1/invasivespecie/pagedList?page=1\u0026pagesize=10",
@@ -6887,6 +7089,9 @@
     },
     {
       "name": "InvasiveSpecie"
+    },
+    {
+      "name": "InvasiveSpecies"
     },
     {
       "name": "Map"

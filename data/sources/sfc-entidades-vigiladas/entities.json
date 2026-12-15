@@ -354,7 +354,7 @@
     "address": "Carrera 6 No. 22 -90",
     "cityName": "PASTO",
     "taxId": "9017025833",
-    "legalRepresentativeTitle": "Presidente",
+    "legalRepresentativeTitle": "Presidente -S.p. art. 164 C. Co., con radicado No 2026282742 del 27/11/2026, se informa renuncia al cargo en mención, aceptada por Junta Directiva en Acta No. 42 del 12/11/2026. (C. Const., Sent. C-621/2003).",
     "legalRepresentative": "JOHN FREDY LINARES GÓMEZ",
     "email": "juridicanotificaciones@bancocontactar.co",
     "website": null
@@ -1442,7 +1442,7 @@
   {
     "entityTypeCode": 11,
     "entityCode": 159,
-    "legalName": "PACIFIC RE CORREDORES DE REASEGUROS S.A. pero también podrá actuar con las siglas PACIFIC RE",
+    "legalName": "MNK International Colombia Corredores de Reaseguros S.A., - MNK COLOMBIA",
     "address": "Calle 99 # 11B - 66 piso 4 oficina 403 edificio Workzone",
     "cityName": "BOGOTÁ D.C.",
     "taxId": "9013800663",
@@ -1826,7 +1826,7 @@
   {
     "entityTypeCode": 14,
     "entityCode": 4,
-    "legalName": "AXA COLPATRIA SEGUROS DE VIDA S.A. en adelante la Sociedad",
+    "legalName": "AXA COLPATRIA SEGUROS DE VIDA S.A.",
     "address": "Carrera 9 No. 24 - 38 Local 202 Mezanine",
     "cityName": "BOGOTÁ D.C.",
     "taxId": "8600021839",
@@ -2262,8 +2262,8 @@
     "address": "Carrera 7 No. 71-52 Torre A oficina 702",
     "cityName": "BOGOTÁ D.C.",
     "taxId": "8002471549",
-    "legalRepresentativeTitle": "Representante para Colombia -(Sin perjuicio de lo dispuesto en el artículo 164 del C. Co., con comunicación radicada bajo No. 2026035219 del 19 de febrero de 2026. La Oficina de Representación informó la renuncia al cargo de Representante para Colombia y fue aceptada el 10 de febrero de 2026. Lo anterior, de conformidad con lo establecido por la C. Const. en la Sent. C-621, jul. 29/2003",
-    "legalRepresentative": "JOHANNA BLESGRAEFT GÓMEZ",
+    "legalRepresentativeTitle": null,
+    "legalRepresentative": null,
     "email": "Ana.santana@sc.com",
     "website": null
   },
@@ -2610,8 +2610,8 @@
     "address": "Calle 26 No.13-19 Pisos 1- 20 a 22 Edificio Fonade",
     "cityName": "BOGOTÁ D.C.",
     "taxId": "8999993161",
-    "legalRepresentativeTitle": "Presidente Encargado",
-    "legalRepresentative": "CARLOS ALBERTO CASTELLANOS ARAUJO",
+    "legalRepresentativeTitle": null,
+    "legalRepresentative": null,
     "email": "fonade@fonade.gov.co",
     "website": null
   },
@@ -2754,8 +2754,8 @@
     "address": "Carrera 51 No. 52 - 03 Edi Palacio de la Cultura Rafael Uribe",
     "cityName": "MEDELLIN",
     "taxId": "8002162780",
-    "legalRepresentativeTitle": "Gerente -S.p. art. 164 C. Co., con radicado No. 2026206563 del 09/09/2026, se informa renuncia al cargo en mención, aceptada por el Gobernador de Antioquia, mediante Decreto No. 2026070003702 del 31/08/2026, (C. Const., Sent. C-621/2003).",
-    "legalRepresentative": "ÓSCAR DE JESÚS MARÍN",
+    "legalRepresentativeTitle": null,
+    "legalRepresentative": null,
     "email": "pensantioquia@pensionesantioquia.gov.co",
     "website": "www.pensionesantioquia.com.co"
   },

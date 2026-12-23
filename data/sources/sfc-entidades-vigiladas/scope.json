@@ -159,8 +159,8 @@
       "address": "Carrera 8 No. 15-43",
       "cityName": "BOGOTÁ D.C.",
       "taxId": "8000378008",
-      "legalRepresentativeTitle": "Presidente Encargado",
-      "legalRepresentative": "ARTURO ADOLFO DAJUD DURAN",
+      "legalRepresentativeTitle": "Presidente",
+      "legalRepresentative": "ANDRÉS PUYO MESA",
       "email": "attnclie@bancoagrario.gov.co",
       "website": "www.bancoagrario.gov.co"
     },
@@ -171,7 +171,7 @@
       "address": "Carrera 13 No. 27-47",
       "cityName": "BOGOTÁ D.C.",
       "taxId": "8600358275",
-      "legalRepresentativeTitle": "Presidente",
+      "legalRepresentativeTitle": "Presidente -S.p. art. 164 C. Co., con radicado No 2026291700 del 07/12/2026, se informa renuncia al cargo en mención, aceptada por Junta Directiva en Acta No. 1177 del 25/11/2026. (C. Const., Sent. C-621/2003).",
       "legalRepresentative": "GERARDO ALFREDO HERNÁNDEZ CORREA",
       "email": "NotificacionesJudiciales@bancoavvillas.",
       "website": null
@@ -375,7 +375,7 @@
       "address": "Carrera 6 No. 22 -90",
       "cityName": "PASTO",
       "taxId": "9017025833",
-      "legalRepresentativeTitle": "Presidente",
+      "legalRepresentativeTitle": "Presidente -S.p. art. 164 C. Co., con radicado No 2026282742 del 27/11/2026, se informa renuncia al cargo en mención, aceptada por Junta Directiva en Acta No. 42 del 12/11/2026. (C. Const., Sent. C-621/2003).",
       "legalRepresentative": "JOHN FREDY LINARES GÓMEZ",
       "email": "juridicanotificaciones@bancocontactar.co",
       "website": null
@@ -520,7 +520,7 @@
       "cityName": "BOGOTÁ D.C.",
       "taxId": "9015267416",
       "legalRepresentativeTitle": "Presidente",
-      "legalRepresentative": "PAOLO DI MARCO GÓMEZ",
+      "legalRepresentative": "LUCAS MADRIÑAN LEYVA",
       "email": "notifica.rappipaycf@rappi.com",
       "website": null
     },
@@ -539,12 +539,12 @@
     {
       "entityTypeCode": 4,
       "entityCode": 127,
-      "legalName": "Bold CF Compañía de Financiamiento S.A. (en adelante se denominará la Compañía) y podrá utilizar cualquiera de las siguientes siglas Bold C.F., Bold CF S.A., o Bold. CF",
+      "legalName": "Bold CF Compañía de Financiamiento S.A. y podrá utilizar cualquiera de las siguientes siglas Bold C.F., Bold CF S.A., o Bold. CF",
       "address": "Cr 7 Este # 22 - 27, Local 1",
       "cityName": "CHIA",
       "taxId": "9015223493",
       "legalRepresentativeTitle": "Gerente General",
-      "legalRepresentative": "JOSÉ FERNANDO VELEZ ARCINIEGAS",
+      "legalRepresentative": "JOSÉ FERNANDO VÉLEZ ARCINIEGAS",
       "email": "legalcf@boldcf.co",
       "website": null
     },
